@@ -2,6 +2,22 @@ import streamlit as st
 from stack import Stack
 import pandas as pd
 
+import streamlit as st
+
+st.set_page_config(
+    page_title="My Streamlit App",
+    page_icon="app_icon.png",
+)
+
+# Link the manifest
+st.markdown(
+    """
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0A84FF">
+    """,
+    unsafe_allow_html=True
+)
+
 # --- Custom CSS for Styling ---
 def add_custom_css():
     st.markdown("""
@@ -435,4 +451,3 @@ with tab5:
         "Balance": [stock_girders[size] - ordered_girders[size] for size in stock_girders.keys()]
     })
     st.table(df_girders)
-
